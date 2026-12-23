@@ -1,4 +1,4 @@
-export const ArticleEndPoint = 'https://dev.to/api/articles';
-export const UserInfoEndpoint = 'https://dev.to/api/articles?username=';
-export const MediumFeedEndpoint = 'https://medium.com/feed/';
 export const Email = 'satwikm24@gmail.com';
+export const Cognex = 'https://www.cognex.com';
+export const GitHub = 'https://github.com/satm-24';
+export const LinkedIn = 'https://www.linkedin.com/in/satwik-misra/';

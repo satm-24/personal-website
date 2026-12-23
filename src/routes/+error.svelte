@@ -1,26 +1,13 @@
-<!-- @migration-task Error while migrating Svelte code: structuredClone is not defined -->
-<div class="container">
-	<h1>404</h1>
-</div>
+<script lang="ts">
+	import { page } from '$app/state';
+</script>
 
-<style>
-	.container {
-		max-width: 900px;
-		padding: 1em;
-		display: flex;
-		justify-content: center;
-	}
+<svelte:head>
+	<title>Page not found, Satwik Misra</title>
+</svelte:head>
 
-	h1 {
-		font-weight: 700;
-		margin: 0 0 50px 0;
-		font-size: 36px;
-		text-align: start;
-	}
-
-	@media (min-width: 900px) {
-		h1 {
-			font-size: 48px;
-		}
-	}
-</style>
+<h1>{page.status === 404 ? 'There’s no page here' : 'Something went wrong'}</h1>
+<p class="lead">
+	{page.status === 404 ? 'The link may be old or mistyped.' : 'Reload the page to try again.'}
+	<a href="/">Go to the home page</a>
+</p>

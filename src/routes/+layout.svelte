@@ -1,328 +1,98 @@
-<!-- @migration-task Error while migrating Svelte code: structuredClone is not defined -->
 <script lang="ts">
-	import Navbar from '$lib/components/NavBar.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import FaCopy from 'svelte-icons/fa/FaCopy.svelte';
-	import Tooltip from '$lib/components/Tooltip.svelte';
-	import { page } from '$app/stores';
-	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import Modal from '$lib/components/Modal.svelte';
-	import { onMount, tick } from 'svelte';
-	import { customBackground } from '$lib/store';
+	import '../app.css';
+	import { page } from '$app/state';
+	import routes from '$lib/NavRoutes';
+	import Weather from '$lib/Weather.svelte';
 	import { Email } from '$lib/Constants';
-	
 
-	let copied = false;
-	const cookieEnabled = false;
-	$: showCookieModal = false;
-
-	interface CssVariables {
-		[name: string]: string;
-	}
-
-	const cssVariables = (
-		node: HTMLElement,
-		variables: CssVariables
-	): { update: (variables: CssVariables) => void } => {
-		setCssVariables(node, variables);
-
-		return {
-			update(variables: CssVariables) {
-				setCssVariables(node, variables);
-			}
-		};
-	};
-
-	const setCssVariables = (node: HTMLElement, variables: CssVariables): void => {
-		for (const name in variables) {
-			node.style.setProperty(`--${name}`, variables[name]);
-		}
-	};
-
-	const copy = () => {
-		navigator.clipboard.writeText(Email);
-	};
-
-	onMount(() => {
-		const showCookie = localStorage.getItem('showCookieModal');
-		if (showCookie !== null) showCookieModal = JSON.parse(showCookie);
-		else showCookieModal = true;
-	});
-
-	const resetScroll = () => {
-		requestAnimationFrame(() => {
-			window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-			document.body.scrollTop = 0;
-			document.documentElement.scrollTop = 0;
-		});
-	};
-
-	beforeNavigate(resetScroll);
-	afterNavigate(resetScroll);
+	let { children } = $props();
 </script>
 
-<svelte:body use:cssVariables={{ background: $customBackground }} />
+<Weather />
 
-{#if showCookieModal && cookieEnabled}
-	<div class="cookieContainer">
-		<p>🍪 This website use <a href="privacy-policy">Cookies.</a></p>
-		<div
-			role="button"
-			tabindex="0"
-			on:keypress={() => {
-				showCookieModal = false;
-				localStorage.setItem('showCookieModal', 'false');
-			}}
-			on:click={() => {
-				showCookieModal = false;
-				localStorage.setItem('showCookieModal', 'false');
-			}}
-		>
-			&#10005;
-		</div>
-	</div>
-{/if}
+<header>
+	<a class="name" href="/">
+		Satwik Misra
+	</a>
+	<nav aria-label="Main">
+		{#each routes as { href, label }}
+			<a {href} aria-current={page.url.pathname === href ? 'page' : undefined}>{label}</a>
+		{/each}
+	</nav>
+</header>
 
-<Modal>
-	<div slot="content" class="modalContainer">
-		<h1>Email:</h1>
-		<div>
-			<p>{Email}</p>
-			&nbsp;
-			<div class="tooltip">
-				<Tooltip tooltip={copied ? 'Copied' : 'Copy'}>
-					<div
-						id="clipboard"
-						role="button"
-						tabindex="0"
-						on:keypress={() => {
-							copied = true;
-							copy();
-							setTimeout(() => {
-								copied = false;
-							}, 500);
-						}}
-						on:click={() => {
-							copied = true;
-							copy();
-							setTimeout(() => {
-								copied = false;
-							}, 500);
-						}}
-					>
-						<div>
-							<FaCopy />
-						</div>
-					</div>
-				</Tooltip>
-			</div>
-		</div>
-		<Button>Send Email</Button>
-	</div>
-</Modal>
-<Navbar segment={$page.url.pathname} />
-
-<slot />
+<main>
+	{@render children()}
+</main>
 
 <footer>
-	<!-- Created by <a class="me" href="/about">Satwik Misra</a> with
-	<span class="svelte">Svelte</span> -->
-	<div class="outer">Satwik Misra © 2025</div>
+	<a href="mailto:{Email}">{Email}</a>
+	<span>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a></span>
 </footer>
 
 <style>
-
-	@import "tailwindcss";
-	@plugin 'flowbite/plugin';
-
-	* {
-		box-sizing: border-box;
-	}
-
-	.icon {
-		cursor: pointer;
-		transition: color 0.2s ease-in-out;
-		width: 40px;
-	}
-	.icon:hover {
-		color: #ca3c25;
-	}
-
-	@font-face {
-		font-family: 'Fira Code', monospace;
-		font-display: optional;
-		src: url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
-	}
-
-	:global(#svelte) {
-		width: 100%;
-		min-height: 100vh;
-		max-width: 900px;
-		margin: 0 auto;
+	header {
 		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		padding: 10px;
-	}
-
-	:global(html),
-	:global(body) {
-		transition: background-color 0.2s ease 0s;
-		position: relative;
-		width: 100%;
-		height: 100%;
-		overflow: auto;
-		font-family: 'Fira Code', monospace;
-		background-color: #0a0908;
-	}
-
-	:global(body) {
-		background-color: var(--background);
-		background-size: 200% 200%;
-		color: white;
-		margin: 0;
-		box-sizing: border-box;
-		display: block;
-		line-height: 1.75;
-		min-height: 100vh;
-		overflow-x: hidden;
-	}
-
-	:global(h1) {
-		border: 0;
-	}
-
-	:global(::selection) {
-		color: white;
-		background: #ca3c25;
-	}
-
-	:global(::-webkit-scrollbar) {
-		width: 8px;
-		height: 8px;
-		border-radius: 1px;
-	}
-
-	:global(::-webkit-scrollbar-thumb) {
-		background-color: #fafffd;
-		border-radius: 3px;
-	}
-
-	:global(::-webkit-scrollbar-track) {
-		background-color: transparent;
-		border-radius: 1px;
-	}
-
-	@media (min-width: 900px) {
-		:global(body) {
-			padding: 0 100px;
-		}
-	}
-
-	:global(a) {
-		text-decoration: none;
-	}
-
-	:global(a) {
-		text-decoration: none;
-	}
-
-	a {
-		color: rgb(0, 100, 200);
-		text-decoration: none;
-	}
-
-	a:hover {
-		text-decoration: underline;
-	}
-
-	a:visited {
-		color: rgb(0, 80, 160);
-	}
-
-	.modalContainer div {
-		display: flex;
-		margin-bottom: 20px;
-	}
-
-	.modalContainer p {
-		margin: 0;
-	}
-
-	:global(.tooltip) {
-		visibility: hidden;
-	}
-
-	.cookieContainer {
-		background: white;
-		border-radius: 0px;
-		text-align: center;
-		width: 100%;
-		height: 30px;
-		color: black;
-		padding: 30px;
-		display: flex;
-		justify-content: space-evenly;
+		flex-wrap: wrap;
 		align-items: center;
-		position: fixed;
-		bottom: 0px;
-		left: 0;
-		right: 0;
-		margin-left: auto;
-		margin-right: auto;
-	}
-	.cookieContainer > p > a {
-		text-decoration: underline;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+		padding: 1.5rem 0;
 	}
 
-	.cookieContainer > div {
-		cursor: pointer;
+	.name {
+		font: 500 1rem/1 var(--mono);
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.6rem;
+		font-size: 0.9375rem;
+	}
+
+	nav a {
+		padding: 0.25rem 0;
+		border-bottom: 1px solid transparent;
+		color: var(--weak);
+		text-decoration: none;
+	}
+
+	nav a:hover,
+	nav [aria-current] {
+		color: var(--strong);
+	}
+
+	nav [aria-current] {
+		border-color: var(--verdigris);
 	}
 
 	footer {
-		font-size: 16px;
-		font-weight: 400;
-		padding: 30px 0;
-		max-width: 900px;
-		text-align: center;
-		width: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.5rem;
+		padding: 1.5rem 0 1.4rem;
+		color: var(--weak);
+		font-size: 0.875rem;
 	}
 
 	footer a {
-		text-decoration: none;
-		color: #4158d0;
-	}
-	footer .svelte {
-		color: #ff3e00;
+		color: inherit;
 	}
 
-	footer .me {
-		color: #ff3e00;
-	}
-
-	@media (min-width: 900px) {
-		:global(.tooltip) {
-			visibility: visible;
+	@media (max-width: 44rem) {
+		nav {
+			gap: 0 0.5rem;
+			font-size: 0.8125rem;
 		}
-	}
-	@media (min-width: 600px) {
-		.cookieContainer {
-			background: white;
-			border-radius: 50px;
-			text-align: center;
-			width: 350px;
-			height: 30px;
-			color: black;
-			padding: 0 10px;
-			display: flex;
-			justify-content: space-evenly;
-			align-items: center;
-			position: fixed;
-			bottom: 50px;
-			left: 0;
-			right: 0;
-			margin-left: auto;
-			margin-right: auto;
+
+		nav a {
+			padding: 0.5rem 0;
+		}
+
+		footer {
+			padding-bottom: 1rem;
 		}
 	}
 </style>
