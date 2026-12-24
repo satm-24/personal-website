@@ -13,7 +13,7 @@
 
 <h1>Product Manager at <a href={Cognex} target="_blank">Cognex</a></h1>
 <p class="lead">
-	I build products that use physical AI to solve the problems that matter most in industrial
+	I build products that use industrial AI to solve the problems that matter most in production
 	environments.
 </p>
 <div class="links">
