@@ -18,6 +18,9 @@
 				</div>
 				<div>
 					<p>{project.description}</p>
+					{#if project.play}
+						<p><a href={project.play} target="_blank" aria-label="Play it in your browser: {project.title}">Play it in your browser</a></p>
+					{/if}
 					{#if project.url}
 						<p><a href={project.url} target="_blank" aria-label="{project.title} on GitHub">View on GitHub</a></p>
 					{/if}

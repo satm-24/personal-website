@@ -1,23 +1,25 @@
-type Project = { title: string; made: string; description: string; url?: string };
+type Project = { title: string; made: string; description: string; url?: string; play?: string };
 
 export const recent: Project[] = [
 	{
 		title: 'Wardrobe Buddy',
 		made: 'AI styling app, 2026',
 		description:
-			'Try outfits on virtually and get advice on what to wear. An agent researches style trends every day, but it only changes its advice when at least three independent sources agree on two separate days.'
-	},
-	{
-		title: 'GRE Coach',
-		made: 'AI study planner, 2026',
-		description:
-			'Tell it what you studied, out loud or typed, and it writes a study log for you to confirm. Then it replans the weeks you have left around the days you missed.'
+			'Dress a pixel art version of yourself in clothes you own, get advice on what goes together, then see the outfit on a photo of you. An agent researches style trends every day, but it only changes its advice when at least three independent sources agree on two separate days.'
 	},
 	{
 		title: 'Card Picker',
 		made: 'iPhone app, 2026',
 		description:
-			'Tells you which credit card to use at the register. It suggests the store you’re in from your location, then ranks your cards by what they’d earn there, including rotating categories and live offers.'
+			'Shows what each of your credit cards is good for and which credits to use before they run out. It tracks what you’ve used and missed, tells you what your points are worth, and finds the best card for a store. There’s no bank login, and everything you enter stays on your phone.'
+	},
+	{
+		title: 'The Country Club',
+		made: 'Browser game, 2026',
+		description:
+			'A first-person ski and golf simulator set in real places. Pick your skis or snowboard and ride Okemo, Stowe or Vail, or play Pebble Beach and two Massachusetts courses. The terrain is built from real maps, elevation data and aerial imagery.',
+		url: 'https://github.com/satm-24/The-Country-Club',
+		play: 'https://satm-24.github.io/The-Country-Club/'
 	}
 ];
 
