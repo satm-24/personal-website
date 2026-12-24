@@ -1,6 +1,6 @@
 <script lang="ts">
-	import guitar from '$lib/ascii/guitar.txt?raw';
 	import Pastimes from '$lib/Pastimes.svelte';
+	import WorldMap from '$lib/WorldMap.svelte';
 	import { Email } from '$lib/Constants';
 </script>
 
@@ -41,23 +41,21 @@
 		<Pastimes />
 		<p>As a native Bostonian, I'm a huge fan of the Patriots, Sox and Celtics.</p>
 		<p>
-			Travel is one of my biggest passions. I’ve been to 14 countries so far and plan to eventually
+			Travel is one of my biggest passions. I’ve been to 20 countries so far and plan to eventually
 			reach all seven continents. I’m learning French, improving my Hindi, and I love making and
 			listening to music, mostly hip-hop and R&B.
 		</p>
 		<p>If any of that sounds like you, <a href="mailto:{Email}">say hello</a>.</p>
 	</div>
 
-	<div class="art" role="img" aria-label="An electric guitar drawn in text characters">
-		<pre class="ascii" aria-hidden="true">{guitar}</pre>
-	</div>
+	<WorldMap />
 </div>
 
 <style>
 	.about {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 3rem 4rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 3rem;
 		align-items: center;
 	}
 
@@ -65,22 +63,9 @@
 		margin: 2.5rem 0 0.75rem;
 	}
 
-	pre {
-		font-size: clamp(9px, 1vw, 12px);
-	}
-
 	@media (max-width: 60rem) {
 		.about {
 			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.art {
-			justify-self: center;
-		}
-
-		pre {
-			/* 59 columns, kept inside the narrowest phones */
-			font-size: min(12px, 2.4vw);
 		}
 	}
 </style>

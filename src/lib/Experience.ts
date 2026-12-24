@@ -20,7 +20,7 @@ const experience: Job[] = [
 		promotedFrom: { role: 'Associate Product Manager', dates: 'June 2024 to January 2026' },
 		blurb: [
 			'I work on In-Sight 2D, the largest product line at Cognex by volume and revenue. These are smart cameras that use AI to inspect parts as they move down a factory line. I spend much of my time with the manufacturers and machine builders who use them, working out which problems matter most, then defining the right solution with engineering, sales and operations.',
-			'I am a big proponent of using AI to accelerate workflows, and I\'ve built tools that are now used by every product team across the company. I joined as an Associate Product Manager and became a Product Manager in January 2026.'
+			'I was an early adopter of AI at Cognex, and I\'ve built tools to accelerate our workflows that are now used by every product team across the company.'
 		]
 	},
 	{
