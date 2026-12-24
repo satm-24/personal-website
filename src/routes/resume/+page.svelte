@@ -3,17 +3,19 @@
 
 	const facts = [
 		['Now', 'Product Manager at Cognex, on the In-Sight 2D line of machine vision cameras'],
-		['Before', 'Software internships at MathWorks, Fidelity Investments and Entrust'],
+		['Before', 'Software internships at MathWorks, Fidelity Investments, and Entrust'],
 		[
 			'Education',
 			'BS in Computer Science with a concentration in AI, Northeastern University, 2024. Magna Cum Laude, Honors Program'
 		],
-		['Certification', 'Pragmatic Institute, PMC Level II, 2025'],
 		[
 			'Product',
 			'Roadmapping, prioritization, customer discovery, user research, requirements, go-to-market, market sizing'
 		],
-		['AI', 'Prototyping with Claude Code, agentic workflows, MCP, prompt engineering'],
+		[
+			'AI',
+			'System Design, Prototyping with Claude Code / Codex, agentic workflows, MCP, prompt engineering'
+		],
 		['Technical', 'SQL, Python, REST APIs, TypeScript, JavaScript, Java, C++']
 	];
 </script>
@@ -29,7 +31,7 @@
 </p>
 <div class="links">
 	<a class="button" href="mailto:{Email}?subject=Resume%20request">Email me for the PDF</a>
-	<a href={LinkedIn}>LinkedIn</a>
+	<a href={LinkedIn} target="_blank">LinkedIn</a>
 </div>
 
 <dl class="rows">
