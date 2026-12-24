@@ -171,7 +171,7 @@
 	}
 
 	button {
-		padding: 0.25rem 0.4rem;
+		padding: 0.25rem min(0.4rem, 1cqw);
 		border: 0;
 		background: none;
 		font-size: 1.25rem;

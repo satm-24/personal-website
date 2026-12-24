@@ -269,7 +269,7 @@
 			onfocus={() => (hovered = 'tetris')}
 			onblur={() => {
 				stop();
-				hovered = undefined;
+				if (hovered === 'tetris') hovered = undefined; // a tap elsewhere has already picked its building
 			}}
 		></button>
 	</div>
@@ -291,6 +291,7 @@
 		position: relative;
 		container-type: inline-size;
 		overflow: hidden;
+		overflow: clip visible; /* labels on the tallest towers stick out of the top */
 	}
 
 	.wrap {

@@ -80,7 +80,7 @@
 		color: inherit;
 	}
 
-	@media (max-width: 44rem), (max-height: 30rem) {
+	@media (max-width: 60rem), (max-height: 30rem) {
 		/* floating would cover the skyline and the text, so it goes after the footer */
 		button {
 			position: static;
