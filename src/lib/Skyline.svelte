@@ -13,7 +13,7 @@
 	const LAMP = '#d6bd86';
 	const RED = '#d0766b';
 	const BLUE = '#7fa6d6';
-	const NEON = '#e08bb0';
+	const AWNING = '#6fae8a';
 	const PIECES = ['', '#86b7c4', '#d6bd86', '#b195c9', '#93bd93', '#d0766b', '#d39c6a', '#7f9bd0'];
 
 	// The old Hancock building's beacon really does this, and Boston has a rhyme for it.
@@ -55,17 +55,17 @@
 			case 'bridge':
 				return 'Red Line over the Longfellow, on time for once';
 			case 'club':
-				return 'Live music at the Middle East, Central Square';
+				return 'Live music at the Cantab Lounge, Central Square';
 			case 'tetris':
 				return touch ? 'MIT’s Tetris building' : 'MIT’s Tetris building. Click to play';
 			case 'dome':
 				return 'MIT students parked a police car here in 1994';
 			case 'pru':
-				return 'Prudential Tower, go Sox';
+				return 'Prudential Tower, go Sox!';
 			case 'beacon':
 				return `Weather beacon: ${BEACON[weather]?.says ?? 'waiting for a forecast'}`;
 			case 'hancock':
-				return 'Hancock Tower, working late';
+				return 'The Historic John Hancock Tower';
 		}
 	});
 
@@ -139,15 +139,17 @@
 			if (hovered === 'club') {
 				const beat = still ? 8 : since;
 				windows('club', (x) => (x + (beat >> 2)) % 3 > 0);
-				// the neon sign stutters on
-				if (since > 6 || since % 3 === 0) {
-					word(51, 21, 'MIDDLE', NEON);
-					word(52, 22, 'EAST', NEON);
-				}
+				// the green awning stutters on
+				if (since > 6 || since % 3 === 0)
+					for (let y = 19; y < 24; y++)
+						for (let x = 49; x < 59; x++) {
+							const c = rows[y][x];
+							if (!' %'.includes(c)) cell(x, y, c, /[A-Z0-9]/.test(c) ? '#f1f2ef' : AWNING);
+						}
 				for (let n = 0; n < 4; n++) {
 					const age = (beat + n * 5) % 20;
 					const x = 51 + n * 2 + Math.round(Math.sin(age / 3 + n));
-					cell(x, 17 - Math.floor(age / 2.3), n % 2 ? '♫' : '♪', PIECES[n + 1]);
+					cell(x, 16 - Math.floor(age / 2.3), n % 2 ? '♫' : '♪', PIECES[n + 1]);
 				}
 			}
 			if (hovered === 'hancock') windows('hancock', (_, y) => 21 - y < since);
@@ -172,9 +174,9 @@
 			if (hovered === 'bridge' || train > -20) train = train > 49 ? -20 : train + 1;
 			// it plays by itself, a little faster when someone is watching
 			if (playing) {
-				if (t % 5 === 0) game.step();
+				if (t % 3 === 0) game.step();
 				lines = game.lines;
-			} else if (hovered === 'tetris' ? t % 2 === 0 : !still && t % 5 === 0) game.auto();
+			} else if (hovered === 'tetris' ? t % 2 === 0 : !still && t % 4 === 0) game.auto();
 			paint();
 		}
 
@@ -272,15 +274,15 @@
 		></button>
 	</div>
 	{#if caption}
-		{@const across = ((at.x + at.w / 2) / W) * 100}
-		<p
-			style:--across="{across}%"
-			style:--back="-{across}%"
+		<div
+			class="label"
+			style:--from="{(at.x / W) * 100}%"
+			style:--middle="{((at.x + at.w / 2) / W) * 100}%"
 			style:--up="{((H - at.top) / H) * 100}%"
 			aria-hidden="true"
 		>
-			{caption}
-		</p>
+			<p>{caption}</p>
+		</div>
 	{/if}
 </div>
 
@@ -330,12 +332,34 @@
 		outline-offset: 0;
 	}
 
-	p {
+	.label {
 		position: absolute;
-		left: var(--across);
-		bottom: var(--up);
-		/* slides from left-aligned to right-aligned, so it never runs off the edge */
-		transform: translateX(var(--back));
+		inset: auto 0 var(--up);
+		display: flex;
+		padding-bottom: 6px;
+		pointer-events: none;
+	}
+
+	/* starts the label at its building, and shrinks when it would run off the edge */
+	.label::before {
+		content: '';
+		flex: 0 1 var(--from);
+	}
+
+	/* points down at the building */
+	.label::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: var(--middle);
+		border: 6px solid transparent;
+		border-top-color: var(--strong);
+		border-bottom: 0;
+		transform: translateX(-50%);
+	}
+
+	p {
+		flex: none;
 		margin: 0;
 		padding: 0.2rem 0.5rem;
 		border: 1px solid var(--line);
@@ -344,7 +368,6 @@
 		color: var(--strong);
 		font: 400 0.75rem/1.4 var(--mono);
 		white-space: nowrap;
-		pointer-events: none;
 	}
 
 	@media (max-width: 44rem) {
@@ -358,9 +381,16 @@
 			margin-left: calc(50cqw - 91ch);
 		}
 
+		.label {
+			inset: 0 0 auto;
+		}
+
+		.label::before,
+		.label::after {
+			display: none;
+		}
+
 		p {
-			inset: 0 auto auto 0;
-			transform: none;
 			font-size: 0.6875rem;
 		}
 	}

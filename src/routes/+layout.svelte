@@ -16,7 +16,11 @@
 	</a>
 	<nav aria-label="Main">
 		{#each routes as { href, label }}
-			<a {href} aria-current={page.url.pathname === href ? 'page' : undefined}>{label}</a>
+			<a
+				{href}
+				target={href.startsWith('http') ? '_blank' : undefined}
+				aria-current={page.url.pathname === href ? 'page' : undefined}>{label}</a
+			>
 		{/each}
 	</nav>
 </header>
@@ -27,7 +31,7 @@
 
 <footer>
 	<a href="mailto:{Email}">{Email}</a>
-	<span>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a></span>
+	<span>Weather data by <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></span>
 </footer>
 
 <style>

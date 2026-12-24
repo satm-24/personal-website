@@ -19,7 +19,7 @@
 				<div>
 					<p>{project.description}</p>
 					{#if project.url}
-						<p><a href={project.url} aria-label="{project.title} on GitHub">View on GitHub</a></p>
+						<p><a href={project.url} target="_blank" aria-label="{project.title} on GitHub">View on GitHub</a></p>
 					{/if}
 				</div>
 			</section>
@@ -29,8 +29,10 @@
 
 <h1>Projects</h1>
 <p class="lead">
-	Things I build for problems I run into myself, from first idea to working product. These three are
-	private for now, so <a href="mailto:{Email}">email me</a> if you’d like to see one.
+	Below are some side projects I've created based on pain points I've discovered or heard from other
+	people. Building and iterating on a product is easier than ever in the age of AI, and there is no
+	shortage of forums to gather feedback. Some of these are private for now, so
+	<a href="mailto:{Email}">email me</a> if you’d like to see one in more detail.
 </p>
 {@render list(recent)}
 
