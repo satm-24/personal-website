@@ -37,10 +37,10 @@
 <p class="lead">
 	Here are some of the side projects I’m currently working on. The first section contains projects
 	I’ve built based on pain points I’ve encountered myself or heard from others, and were primarily
-	“vibe-coded” using harnesses like Claude Code. The section below contains projects I
-	created during college. I separated them mainly to testify to how fast software development is
-	moving (you can see how basic my college projects were compared to the stuff I can build in a
-	matter of days now).
+	“vibe-coded” using harnesses like Claude Code. The section below that contains projects I
+	created during college. I separated them mainly to visualize how fast software development is
+	moving (you can see how basic my college projects were compared to the stuff I can now build in a
+	matter of days).
 </p>
 <p class="lead">
 	Some of these are private for now, so <a href="mailto:{Email}">email me</a> if you’d like to see one
