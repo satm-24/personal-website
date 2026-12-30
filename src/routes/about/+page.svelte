@@ -20,8 +20,8 @@
 	<div>
 		<h1>About</h1>
 		<p class="lead">
-			I’m a product manager in Cambridge, Massachusetts. I studied computer science at Northeastern,
-			with a concentration in AI, and had several internships and co-ops as a software engineer
+			I’m a product manager in Cambridge, Massachusetts. I studied computer science at Northeastern
+			with a concentration in AI and had several internships and co-ops as a software engineer
 			(almost 1.5 years!) before deciding to move into product post-grad.
 		</p>
 

@@ -33,7 +33,7 @@
 		club: { x: 49, w: 10, top: 9 },
 		tetris: { x: 60, w: 20, top: 4 },
 		hall: { x: 88, w: 41, top: 7 },
-		isec: { x: 131, w: 19, top: 20 },
+		isec: { x: 131, w: 19, top: 17 },
 		pru: { x: 151, w: 12, top: 3 },
 		beacon: { x: 164, w: 6, top: 12 },
 		hancock: { x: 171, w: 9, top: 5 }
@@ -55,15 +55,15 @@
 		if (playing) return `Arrow keys to play, Esc to stop. Lines: ${lines}`;
 		switch (hovered) {
 			case 'bridge':
-				return 'Red Line over the Longfellow, on time for once';
+				return 'Red Line over Longfellow Bridge, one of Boston’s best views';
 			case 'club':
 				return 'Live music at the Cantab Lounge, Central Square';
 			case 'tetris':
-				return touch ? 'Cambridge’s Tetris building' : 'Cambridge’s Tetris building. Click to play';
+				return touch ? 'MIT’s Tetris building' : 'MIT’s Tetris building. Click to play!';
 			case 'hall':
-				return 'Cambridge City Hall, up Mass Ave from the Cantab';
+				return 'Cambridge City Hall';
 			case 'isec':
-				return 'Northeastern, where I studied computer science';
+				return 'ISEC, where I spent many late nights at Northeastern';
 			case 'pru':
 				return 'Prudential Tower, go Sox!';
 			case 'beacon':
@@ -165,12 +165,14 @@
 				word(107, 15, '(@)', RED); // the clock's face really is red
 			}
 			if (hovered === 'isec') {
-				// its bronze fins catch the light from left to right
-				const { x, w, top } = places.isec;
-				for (let y = top; y < GROUND; y++)
-					for (let i = x; i < x + w; i++)
-						if ('|()'.includes(rows[y][i]) && y > top && (still || i - x < since * 2))
-							cell(i, y, rows[y][i], BRONZE);
+				// the bronze fins on its round half catch the light from left to right
+				const { x, top } = places.isec;
+				for (let y = top; y < GROUND - 1; y++)
+					for (let i = 0; i < 11; i++) {
+						const c = rows[y][x + i];
+						const fin = c === ')' || (i < 10 && '|(/\\'.includes(c));
+						if (fin && (still || i < since)) cell(x + i, y, c, BRONZE);
+					}
 				windows('isec', () => true);
 			}
 		};
@@ -269,7 +271,7 @@
 		</div>
 		<canvas bind:this={canvas} aria-hidden="true"></canvas>
 		<button
-			aria-label="Play Tetris on a Cambridge high-rise with the arrow keys"
+			aria-label="Play Tetris on MIT’s Tetris building with the arrow keys"
 			style:left="{(places.tetris.x / W) * 100}%"
 			style:width="{(places.tetris.w / W) * 100}%"
 			style:top="{(places.tetris.top / H) * 100}%"
@@ -402,7 +404,9 @@
 		}
 
 		p {
+			flex-shrink: 1;
 			font-size: 0.6875rem;
+			white-space: normal;
 		}
 	}
 </style>

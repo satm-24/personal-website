@@ -16,7 +16,7 @@ const experience: Job[] = [
 		url: Cognex,
 		logo: '/logos/cognex.png',
 		role: 'Product Manager',
-		dates: 'January 2026 to now',
+		dates: 'January 2026 to Present',
 		promotedFrom: { role: 'Associate Product Manager', dates: 'June 2024 to January 2026' },
 		blurb: [
 			'I work on In-Sight 2D, the largest product line at Cognex by volume and revenue. These are smart cameras that use AI to inspect parts as they move down a factory line. I spend much of my time with the manufacturers and machine builders who use them, working out which problems matter most, then defining the right solution with engineering, sales and operations.',

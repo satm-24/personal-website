@@ -1,8 +1,8 @@
-type Project = { title: string; made: string; description: string; url?: string; play?: string };
+type Project = { title: string; made: string; description: string; url?: string; play?: string; open?: string };
 
 export const recent: Project[] = [
 	{
-		title: 'Wardrobe Buddy',
+		title: 'Dress Rehearsal',
 		made: 'AI styling app, 2026',
 		description:
 			'Dress a pixel art version of yourself in clothes you own, get advice on what goes together, then see the outfit on a photo of you. An agent researches style trends every day, but it only changes its advice when at least three independent sources agree on two separate days.'
@@ -20,6 +20,14 @@ export const recent: Project[] = [
 			'A first-person ski and golf simulator set in real places. Pick your skis or snowboard and ride Okemo, Stowe or Vail, or play Pebble Beach and two Massachusetts courses. The terrain is built from real maps, elevation data and aerial imagery.',
 		url: 'https://github.com/satm-24/The-Country-Club',
 		play: 'https://satm-24.github.io/The-Country-Club/'
+	},
+	{
+		title: 'GroupChatter',
+		made: 'Browser app, 2026',
+		description:
+			'Turns your iMessage group chat into a field guide, where everyone becomes a bird based on how they text. It has awards, moods, word clouds and a map of who flocks together. It uses your computer’s chat.db file to read messages, and uses a small, secure AI model (trained by RoBERTa) to analyze sentiment right in the page. None of your messages are stored, and everything is deleted when the tab is closed.',
+		url: 'https://github.com/satm-24/groupchatter',
+		open: 'https://satm-24.github.io/groupchatter/'
 	}
 ];
 
@@ -35,7 +43,8 @@ export const earlier: Project[] = [
 		title: 'Cryptocurrency Price Tracker',
 		made: 'React',
 		description: 'Live prices and market data for cryptocurrencies, from the CoinGecko API.',
-		url: 'https://github.com/satm-24/crypto-tracker'
+		url: 'https://github.com/satm-24/crypto-tracker',
+		open: 'https://satm-crypto-tracker.netlify.app/'
 	},
 	{
 		title: 'Image Processing Software',
