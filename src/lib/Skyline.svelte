@@ -14,6 +14,7 @@
 	const RED = '#d0766b';
 	const BLUE = '#7fa6d6';
 	const AWNING = '#6fae8a';
+	const BRONZE = '#c98a5e';
 	const PIECES = ['', '#86b7c4', '#d6bd86', '#b195c9', '#93bd93', '#d0766b', '#d39c6a', '#7f9bd0'];
 
 	// The old Hancock building's beacon really does this, and Boston has a rhyme for it.
@@ -31,7 +32,8 @@
 		bridge: { x: 0, w: 49, top: 11 },
 		club: { x: 49, w: 10, top: 9 },
 		tetris: { x: 60, w: 20, top: 4 },
-		dome: { x: 99, w: 27, top: 9 },
+		hall: { x: 88, w: 41, top: 7 },
+		isec: { x: 131, w: 19, top: 17 },
 		pru: { x: 151, w: 12, top: 3 },
 		beacon: { x: 164, w: 6, top: 12 },
 		hancock: { x: 171, w: 9, top: 5 }
@@ -53,13 +55,15 @@
 		if (playing) return `Arrow keys to play, Esc to stop. Lines: ${lines}`;
 		switch (hovered) {
 			case 'bridge':
-				return 'Red Line over the Longfellow, on time for once';
+				return 'Red Line over Longfellow Bridge, one of Boston’s best views';
 			case 'club':
 				return 'Live music at the Cantab Lounge, Central Square';
 			case 'tetris':
-				return touch ? 'MIT’s Tetris building' : 'MIT’s Tetris building. Click to play';
-			case 'dome':
-				return 'MIT students parked a police car here in 1994';
+				return touch ? 'MIT’s Tetris building' : 'MIT’s Tetris building. Click to play!';
+			case 'hall':
+				return 'Cambridge City Hall';
+			case 'isec':
+				return 'ISEC, where I spent many late nights at Northeastern';
 			case 'pru':
 				return 'Prudential Tower, go Sox!';
 			case 'beacon':
@@ -156,13 +160,20 @@
 			if (hovered === 'beacon') windows('beacon', () => true, beacon?.color);
 			if (hovered === 'pru')
 				windows('pru', (x, y) => LETTER_B[(y - 8) / 2]?.[(x - 1) / 2] === '#', RED);
-			if (hovered === 'dome') {
-				const swap = !still && t % 10 < 5;
-				word(110, 9, '_', '#c6cbc8');
-				word(111, 9, '*', swap ? BLUE : RED);
-				word(112, 9, '*', swap ? RED : BLUE);
-				word(113, 9, '_', '#c6cbc8');
-				word(108, 10, '[=o__o=]', '#f1f2ef');
+			if (hovered === 'hall') {
+				windows('hall', (_, y) => 18 - y < since);
+				word(107, 15, '(@)', RED); // the clock's face really is red
+			}
+			if (hovered === 'isec') {
+				// the bronze fins on its round half catch the light from left to right
+				const { x, top } = places.isec;
+				for (let y = top; y < GROUND - 1; y++)
+					for (let i = 0; i < 11; i++) {
+						const c = rows[y][x + i];
+						const fin = c === ')' || (i < 10 && '|(/\\'.includes(c));
+						if (fin && (still || i < since)) cell(x + i, y, c, BRONZE);
+					}
+				windows('isec', () => true);
 			}
 		};
 
@@ -191,7 +202,8 @@
 			const style = getComputedStyle(wrap);
 			ctx.font = `${style.fontSize} ${style.fontFamily}`;
 			const m = ctx.measureText('M');
-			base = (ch - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+			base =
+				(ch - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
 			paint();
 		}
 
@@ -252,14 +264,14 @@
 	<div class="wrap ascii" bind:this={wrap}>
 		<div
 			role="img"
-			aria-label="The Charles River drawn in text characters: the Longfellow Bridge, MIT and the Boston skyline"
+			aria-label="The Charles River drawn in text characters: the Longfellow Bridge, Central Square, Cambridge City Hall, Northeastern and the Boston skyline"
 		>
 			<pre aria-hidden="true">{#each parts as part, i}{#if i % 2}<i>{part}</i
 						>{:else}{part}{/if}{/each}</pre>
 		</div>
 		<canvas bind:this={canvas} aria-hidden="true"></canvas>
 		<button
-			aria-label="Play Tetris on MIT’s Green Building with the arrow keys"
+			aria-label="Play Tetris on MIT’s Tetris building with the arrow keys"
 			style:left="{(places.tetris.x / W) * 100}%"
 			style:width="{(places.tetris.w / W) * 100}%"
 			style:top="{(places.tetris.top / H) * 100}%"
@@ -377,9 +389,9 @@
 		}
 
 		.wrap {
-			/* too small to read if it all fits, so crop to MIT */
-			font-size: 5.6px;
-			margin-left: calc(50cqw - 91ch);
+			/* too small to read if it all fits, so crop to the 101 columns from the Cantab to Northeastern */
+			font-size: min(5.6px, 1.65cqw);
+			margin-left: calc(50cqw - 99.5ch);
 		}
 
 		.label {
@@ -392,7 +404,9 @@
 		}
 
 		p {
+			flex-shrink: 1;
 			font-size: 0.6875rem;
+			white-space: normal;
 		}
 	}
 </style>

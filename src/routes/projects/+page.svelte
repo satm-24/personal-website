@@ -21,6 +21,9 @@
 					{#if project.play}
 						<p><a href={project.play} target="_blank" aria-label="Play it in your browser: {project.title}">Play it in your browser</a></p>
 					{/if}
+					{#if project.open}
+						<p><a href={project.open} target="_blank" aria-label="Open it in your browser: {project.title}">Open it in your browser</a></p>
+					{/if}
 					{#if project.url}
 						<p><a href={project.url} target="_blank" aria-label="{project.title} on GitHub">View on GitHub</a></p>
 					{/if}
@@ -32,10 +35,16 @@
 
 <h1>Projects</h1>
 <p class="lead">
-	Below are some side projects I've created based on pain points I've discovered or heard from other
-	people. Building and iterating on a product is easier than ever in the age of AI, and there is no
-	shortage of forums to gather feedback. Some of these are private for now, so
-	<a href="mailto:{Email}">email me</a> if you’d like to see one in more detail.
+	Here are some of the side projects I’m currently working on. The first section contains projects
+	I’ve built based on pain points I’ve encountered myself or heard from others, and were primarily
+	“vibe-coded” using harnesses like Claude Code. The section below that contains projects I
+	created during college. I separated them mainly to visualize how fast software development is
+	moving (you can see how basic my college projects were compared to the stuff I can now build in a
+	matter of days).
+</p>
+<p class="lead">
+	Some of these are private for now, so <a href="mailto:{Email}">email me</a> if you’d like to see one
+	in more detail.
 </p>
 {@render list(recent)}
 

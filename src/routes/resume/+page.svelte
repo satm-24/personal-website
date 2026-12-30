@@ -2,7 +2,7 @@
 	import { Email, LinkedIn } from '$lib/Constants';
 
 	const facts = [
-		['Now', 'Product Manager at Cognex, on the In-Sight 2D line of machine vision cameras'],
+		['Present', 'Product Manager at Cognex, on the In-Sight 2D line of machine vision cameras'],
 		['Before', 'Software internships at MathWorks, Fidelity Investments, and Entrust'],
 		[
 			'Education',
