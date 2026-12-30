@@ -50,4 +50,18 @@
 		gap: 0.75rem 1.5rem;
 		margin: 2rem 0;
 	}
+
+	/* phones: button on its own row, the three links together below it */
+	@media (max-width: 30rem) {
+		.links {
+			display: grid;
+			grid-template-columns: repeat(3, auto);
+			justify-content: start;
+		}
+
+		.links .button {
+			grid-column: 1 / -1;
+			justify-self: start;
+		}
+	}
 </style>
