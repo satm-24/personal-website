@@ -1,17 +1,40 @@
-type Project = { title: string; made: string; description: string; url?: string; play?: string; open?: string };
+type Shot = { src: string; alt: string; width: number; height: number };
+type Project = { title: string; made: string; description: string; url?: string; play?: string; open?: string; shots?: Shot[] };
 
 export const recent: Project[] = [
 	{
 		title: 'Dress Rehearsal',
 		made: 'AI styling app, 2026',
 		description:
-			'Dress a pixel art version of yourself in clothes you own, get advice on what goes together, then see the outfit on a photo of you. An agent researches style trends every day, but it only changes its advice when at least three independent sources agree on two separate days.'
+			'Dress a pixel art version of yourself in clothes you own, get advice on what goes together, then see the outfit on a photo of you. An agent researches style trends every day, but it only changes its advice when at least three independent sources agree on two separate days.',
+		shots: [
+			{
+				src: '/projects/dress-rehearsal.webp',
+				alt: 'A pixel art person in an olive bomber, blue oxford shirt, dark jeans and white sneakers, rated a perfect match, next to other tops to try',
+				width: 1400,
+				height: 994
+			}
+		]
 	},
 	{
 		title: 'Card Picker',
 		made: 'iPhone app, 2026',
 		description:
-			'Shows what each of your credit cards is good for and which credits to use before they run out. It tracks what you’ve used and missed, tells you what your points are worth, and finds the best card for a store. There’s no bank login, and everything you enter stays on your phone.'
+			'Shows what each of your credit cards is good for and which credits to use before they run out. It tracks what you’ve used and missed, tells you what your points are worth, and finds the best card for a store. There’s no bank login, and everything you enter stays on your phone.',
+		shots: [
+			{
+				src: '/projects/card-picker-wallet.webp',
+				alt: 'The wallet screen, with $77 in credits left to use this month across three sample cards',
+				width: 640,
+				height: 1391
+			},
+			{
+				src: '/projects/card-picker-search.webp',
+				alt: 'The search screen, listing the best card for restaurants, groceries, gas, flights and more',
+				width: 640,
+				height: 1391
+			}
+		]
 	},
 	{
 		title: 'The Country Club',

@@ -18,6 +18,13 @@
 				</div>
 				<div>
 					<p>{project.description}</p>
+					{#if project.shots}
+						<div class="shots">
+							{#each project.shots as shot}
+								<img {...shot} class:phone={shot.height > shot.width} loading="lazy" />
+							{/each}
+						</div>
+					{/if}
 					{#if project.play}
 						<p><a href={project.play} target="_blank" aria-label="Play it in your browser: {project.title}">Play it in your browser</a></p>
 					{/if}
@@ -52,6 +59,23 @@
 {@render list(earlier)}
 
 <style>
+	.shots {
+		display: flex;
+		gap: 1rem;
+		margin-top: 1.25rem;
+	}
+	.shots img {
+		min-width: 0;
+		width: 36rem;
+		max-width: 100%;
+		height: auto;
+		border: 1px solid var(--line);
+		border-radius: 0.75rem;
+	}
+	.shots .phone {
+		width: 11rem;
+		border-radius: 1.25rem;
+	}
 	.earlier {
 		margin: 3.5rem 0 -1.5rem;
 		font-size: 1.5rem;
